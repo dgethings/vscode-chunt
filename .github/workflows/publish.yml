@@ -32,7 +32,7 @@ on:
       - "v*"
 
 env:
-  CHUNT_VERSION: v0.18.0
+  CHUNT_VERSION: v0.19.0
 
 jobs:
   package:

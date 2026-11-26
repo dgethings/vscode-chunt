@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-11-25
+
+### Changed
+
+- Bundle chunt v0.19.0: the reference-coverage sweep. `undefined-<kind>` warnings now cover the whole object graph — prefix-lists, route-maps referenced from routing protocols, complete ACL coverage, community-lists and as-path ACLs in route-maps, QoS policy-map attach points, interface names, VRFs, tracks, time-ranges, NAT pools, and zone-firewall and crypto/IPsec objects (crypto-maps, transform-sets, ISAKMP policies/profiles, IPsec profiles, zones, parameter-maps) — and a new `unused-<kind>` Hint flags named definitions that nothing references (Jinja-computed names never flag). New subnet diagnostics: `duplicate-subnet` Error (the same subnet on two interfaces), `overlapping-subnet` Warning (one subnet strictly inside another), `duplicate-virtual-ip` Warning (the same HSRP/VRRP/GLBP virtual IP reused). `redefined-setting` Errors extend to interface, global, FHRP-group, and routing/BGP scalars, document symbols gain family-aware kinds for routing-policy, infrastructure, and security objects, and definition/reference diagnostics are gated on Jinja awareness so templated names no longer false-positive. Fixes: LSP messages pipelined immediately after `initialize` are no longer dropped (previously could drop early diagnostics on startup), and CRLF line endings are normalized in the document layer.
+
 ## [0.1.7] - 2026-11-17
 
 ### Changed
