@@ -126,3 +126,17 @@ bd prime                # Refresh Beads context
 
 **Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md for details and anti-patterns.
 <!-- END BEADS CODEX SETUP -->
+
+## GitHub mirror (community intake)
+
+This repo's beads db is wired to its GitHub Issues via bd github — **bd is truth, GitHub is the mirror**:
+
+- GitHub Issues are the community intake channel. Import reports with
+  `bd github pull <issue-number>` (run in this repo), then triage in bd.
+- State changes (closes, edits) reach GitHub only via curated push:
+  `bd github sync --push-only --issues <bead-ids>`.
+- NEVER run bidirectional `bd github sync`. Use the workspace orchestrator's
+  `scripts/github-sync.sh` (or `make gh-*` in the nos-lsp workspace root),
+  which enforces the safe subset.
+- The local beads db remains the single source of truth for all agents; do
+  not treat GitHub issue state as authoritative.
