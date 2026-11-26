@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "vscode_chunt",
+  "project_id": "6a0d148b-50fd-4e5f-8913-30628d3ec1d3"
+}
